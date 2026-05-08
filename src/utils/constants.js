@@ -1,0 +1,1 @@
+export const apiUrl = "https://graduation-project-saif.runasp.net/api"
