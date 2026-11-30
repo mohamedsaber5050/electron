@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import {
     FaHome,
     FaBox,
@@ -17,16 +17,18 @@ import {
     FaInfoCircle,
     FaQuestionCircle,
     FaGlobe,
-    FaHeadset
+    FaHeadset,
+    FaRobot
 } from 'react-icons/fa';
 import { FaCartShopping } from 'react-icons/fa6';
 import { logout } from "./../store/slices/authSlice.js"
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 const DashboardSidebar = () => {
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const dispatch = useDispatch();
     const navigate = useNavigate()
+    const { role } = useSelector((state) => state.auth);
     const toggleSidebar = () => {
         setSidebarOpen(!sidebarOpen);
     };
@@ -50,6 +52,9 @@ const DashboardSidebar = () => {
         { path: "/dashboard/fixed-pages", name: "الصفحات الثابتة", icon: <FaFileAlt className="text-lg" /> },
         { path: "/dashboard/footer-data", name: "بيانات الموقع", icon: <FaGlobe  className="text-lg" /> },
         { path: "/dashboard/help-services", name: "خدمات لمساعدتك في التسوق", icon: <FaHeadset  className="text-lg" /> },
+        ...(role === 'Admin'
+            ? [{ path: "/dashboard/chatbot-settings", name: "إعدادات المساعد الذكي", icon: <FaRobot className="text-lg" /> }]
+            : []),
     ];
 
     // Account items

@@ -51,6 +51,7 @@ const OffersPage = lazy(() => import('./pages/Offers.jsx'));
 const DashFooter = lazy(() => import('./dashboard/DashFooter.jsx'));
 const DeliveryPolicyPage = lazy(() => import('./pages/DeliveryPolicyPage.jsx'));
 const DashHelpServices = lazy(() => import('./dashboard/DashHelpServices.jsx'));
+const ChatbotSettings = lazy(() => import('./dashboard/ChatbotSettings.jsx'));
 
 const router = createBrowserRouter([
   {
@@ -235,6 +236,14 @@ const router = createBrowserRouter([
         element: (
           <RouteGuard roles={['Admin', 'Manager']}>
             <DashHelpServices />
+          </RouteGuard>
+        ),
+      },
+      {
+        path: 'chatbot-settings',
+        element: (
+          <RouteGuard roles={['Admin']}>
+            <ChatbotSettings />
           </RouteGuard>
         ),
       },
