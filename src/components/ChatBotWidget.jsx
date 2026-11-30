@@ -530,7 +530,7 @@ const ChatBotWidget = () => {
       >
         {!isOpen && !isDragging && (
           <Motion.span
-            className="absolute inset-0 rounded-full border-2 border-primary-300"
+            className="pointer-events-none absolute inset-0 rounded-full border-2 border-primary-300"
             animate={{ scale: [1, 1.45], opacity: [0.7, 0] }}
             transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut' }}
           />
@@ -539,6 +539,7 @@ const ChatBotWidget = () => {
           {isOpen ? (
             <Motion.span
               key="close"
+              className="pointer-events-none"
               initial={{ rotate: -90, opacity: 0 }}
               animate={{ rotate: 0, opacity: 1 }}
               exit={{ rotate: 90, opacity: 0 }}
@@ -549,6 +550,7 @@ const ChatBotWidget = () => {
           ) : (
             <Motion.span
               key="chat"
+              className="pointer-events-none"
               initial={{ rotate: 90, opacity: 0 }}
               animate={{ rotate: 0, opacity: 1 }}
               exit={{ rotate: -90, opacity: 0 }}
